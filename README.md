@@ -16,10 +16,11 @@ Cоздать простой сервис для получения предск
 ### Инструкции
 * Для запуска 01_training.ipynb необходимо иметь файл secretkeys c ключами для доступа в S3
 * Также необходимо иметь '.env' файл с этими же ключами, чтобы запустить 02_pipeline.ipynb и docker
-* Для получения предсказаний используйте следующий шаблон:
+* Для получения предсказаний используйте следующий шаблон (пишите код в python):
 
 ```
 import json
+# Создаём данные в json формате
 data = {
     "rows": [
         {
@@ -49,10 +50,14 @@ data = {
     ]
 }
 
+# Загружаем данные в json файл
 with open("request.json", "w", encoding="utf-8") as f:
     json.dump(data, f, indent=4, ensure_ascii=False)
 
+
 url = "http://127.0.0.1:8023/predict"
-response = requests.post(url, json=payload) # json=payload сам ставит Content-Type
+
+# Передаём url с данными и получаем предсказания
+response = requests.post(url, json=data) 
 print("Ответ:", response.json())
 ```
