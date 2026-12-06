@@ -12,7 +12,15 @@ Cоздать простой сервис для получения предск
 * minimum_nights: минимум суток, на которое можно арендовать жилье
 * neighbourhood_cleansed: район расположения жилья
 * property_type: тип собственности
-* room_type: категория жилья 
+* room_type: категория жилья
+### Структура:
+* 01_training.ipynb: обучение модели
+* 02_pipeline.ipynb: использование pipeline для обучения модели
+* compose.yaml: инструкция для docker для обучения модели и вызова api
+* train.py: обучение модели для docker
+* app.py: создание и запуск FastAPI приложения
+* Dockerfile.train: dockerile для обучения модели
+* Dockerfile.api: dockerile для приложения
 ### Инструкции
 * Для запуска 01_training.ipynb необходимо иметь файл secretkeys c ключами для доступа в S3
 * Также необходимо иметь '.env' файл с этими же ключами, чтобы запустить 02_pipeline.ipynb и docker
