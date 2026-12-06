@@ -18,7 +18,7 @@ Cоздать простой сервис для получения предск
 * Также необходимо иметь '.env' файл с этими же ключами, чтобы запустить 02_pipeline.ipynb и docker
 * Для получения предсказаний используйте следующий шаблон:
 
-'''
+```
 import json
 data = {
     "rows": [
@@ -55,4 +55,4 @@ with open("request.json", "w", encoding="utf-8") as f:
 url = "http://127.0.0.1:8023/predict"
 response = requests.post(url, json=payload) # json=payload сам ставит Content-Type
 print("Ответ:", response.json())
-'''
+```
