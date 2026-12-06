@@ -1,0 +1,34 @@
+name: airbnb-pipeline
+services:
+    trainer:
+        build:
+            context: .
+            dockerfile: Dockerfile.train
+        command: ["python", "train.py"]
+        environment:
+          MODEL_PATH: /artifacts/model.pkl
+          ACCESS_KEY: ${ACCESS_KEY}
+          KEY_ID: ${KEY_ID}
+        volumes:
+          - model-data:/artifacts
+
+    api:
+        build:
+            context: .
+            dockerfile: Dockerfile.api
+        environment:
+          MODEL_PATH: /artifacts/model.pkl
+        volumes:
+          - model-data:/artifacts:ro
+        ports:
+          - "127.0.0.1:8023:8000"
+        depends_on:
+          trainer:
+            condition: service_completed_successfully
+        healthcheck:
+          test: [ "CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2)" ]
+          interval: 3s
+          timeout: 3s
+          retries: 20
+volumes:
+    model-data:
