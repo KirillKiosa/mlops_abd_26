@@ -77,5 +77,6 @@ print("Ответ:", response.json())
     - test_features.py: тест чтения/подготовки данных (проверка наличия всех нужных колонок)
     - test_pipeline.py: тест сохранения/загрузки Pipeline с совпадением предсказаний
     - test_transformations.py:  тест преобразований (заполнение пропусков медианой) и количества предсказаний Pipeline
-* .github/workflows/tests.yml: workflow для Github Actions
-* streamlit_app.py: интерфейс анализа результатов инференса
+* .github/workflows/tests.yaml: workflow для Github Actions
+* streamlit_app.py: интерфейс анализа результатов инференса (метрики, статистика предсказаний, распределение значений, boxplot, сравнение предсказаний в базовой и новой выборках):
+    - Файл с базовыми предсказаниями должен содержать колонку "predictions" с предсказаниями и колонку "true_values" с истинными метками
