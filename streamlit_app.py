@@ -19,13 +19,14 @@ def show_statistics():
     if uploaded_file:
         df = pd.read_csv(uploaded_file)
 
-        mae_val = round(mae(df.true_values, df.predictions), 3)
-        rmse_val = round(mse(df.true_values, df.predictions)**0.5, 3)
-        metrics = pd.DataFrame({"MAE": [mae_val],
-                  "RMSE": [rmse_val]})
-
-        st.write("## Метрики качества")
-        st.write(metrics)
+        if "true_values" in df.columns:
+            mae_val = round(mae(df.true_values, df.predictions), 3)
+            rmse_val = round(mse(df.true_values, df.predictions)**0.5, 3)
+            metrics = pd.DataFrame({"MAE": [mae_val],
+                      "RMSE": [rmse_val]})
+    
+            st.write("## Метрики качества")
+            st.write(metrics)
 
         objects_cnt = len(df)
         avg = np.mean(df.predictions)
