@@ -69,3 +69,8 @@ url = "http://127.0.0.1:8023/predict"
 response = requests.post(url, json=data) 
 print("Ответ:", response.json())
 ```
+
+
+* 03_mlflow: файл с применением библиотеки mlflow для регистрации экспериментов
+* Директория tests содержит 4 test_* файла с тестированием:
+    - 
